@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 meses juntos</title>
+  <style>
+    /* Ajustes para pantallas pequeñas */
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+    width: 95%;
+  }
+  h1 {
+    font-size: 2em; /* reduce el tamaño del título */
+  }
+  p {
+    font-size: 1em; /* reduce el tamaño del párrafo */
+  }
+  .heart {
+    font-size: 2em; /* corazón más pequeño */
+  }
+  iframe {
+    width: 100% !important; /* Spotify se adapta al ancho de celular */
+    height: 152px; /* mantener altura */
+  }
+  #firma {
+    font-size: 0.8em;
+    bottom: 5px;
+    right: 10px;
+  }
+  #musicBtn {
+    padding: 8px 12px;
+    font-size: 0.8em;
+  }
+}
+
+    body {
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #e6ccff; /* morado clarito */
+      color: #4b4b4b;
+      text-align: center;
+      flex-direction: column;
+      overflow-y: auto;
+      position: relative;
+    }
+    .container {
+     background-color: #ffffffcc;
+     padding: 20px;
+     border-radius: 15px;
+     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+     width: 90%;       /* se adapta al ancho del celular */
+     max-width: 600px; /* para pantallas grandes */
+     animation: fadeIn 2s ease-in-out;
+     position: relative;
+     z-index: 2;
+    }
+    h1 {
+      color: #d84343;
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+    }
+    p {
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+    .blink {
+      color: red;
+      font-weight: bold;
+      animation: blink 1s infinite;
+    }
+    .heart {
+      color: #d84343;
+      font-size: 3em;
+      margin-top: 20px;
+      animation: beat 1.5s infinite;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    @keyframes beat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    /* corazones cayendo */
+    .falling-heart {
+      position: absolute;
+      top: -50px;
+      font-size: 24px;
+      color: #ff4d6d;
+      animation: fall linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+    /* botón música */
+    #musicBtn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      background-color: #d84343;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 3;
+    }
+    #firma {
+      position: absolute;
+      bottom: 10px;
+      right: 15px;
+      font-size: 0.9em;
+      color: #4b004b;
+      font-weight: bold;
+      z-index: 3;
+    }
+  </style>
+</head>
+<body>
+  <button id="musicBtn">🎵 Música: Off</button>
+  
+  <div class="container">
+    <h1>¡PARA EL AMOR DE MI VIDA! </h1>
+    <p>
+      Hoy se cumplen 10 meses desde que el destino me regaló la dicha de encontrarte. 
+      Diez meses en los que cada instante a tu lado ha sido un pedacito de eternidad, donde el tiempo se detiene y el mundo cobra sentido. Gracias por ser luz en mis días, calma en mis tormentas y magia en mi vida. Celebro no solo el tiempo que llevamos juntos, sino la fortuna inmensa de caminar a tu lado, de soñar contigo y de saber que en tu abrazo tengo mi lugar favorito.
+    </p>
+    <p class="blink">
+      Feliz 10 meses, amor mío. Esto apenas comienza y lo mejor siempre está por venir. ❤️
+    </p>
+
+    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2psRActEWsTlYYd7EDoyVR?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <div class="heart">❤</div>
+  </div>
+  
+  <div id="firma">Con amor, tu Negrito 💍 pronto me casaré contigo</div>
+  
+  <audio id="bgmusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/28/audio_7a4e5513c6.mp3?filename=romantic-love-112199.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Botón música
+    const musicBtn = document.getElementById("musicBtn");
+    const bgmusic = document.getElementById("bgmusic");
+    let playing = false;
+    musicBtn.addEventListener("click", () => {
+      if (playing) {
+        bgmusic.pause();
+        musicBtn.textContent = "🎵 Música: Off";
+      } else {
+        bgmusic.play();
+        musicBtn.textContent = "🎵 Música: On";
+      }
+      playing = !playing;
+    });
+
+    // Crear corazones cayendo
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("falling-heart");
+      heart.textContent = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
